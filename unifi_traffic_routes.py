@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 import sys
+import markdown2
+from pathlib import Path
 import time
 import threading
 import requests
@@ -1580,6 +1582,15 @@ if __name__ == "__main__":
 
     try:
         polyglot.start("1.1.4")
+
+        configuration_help = Path(__file__).resolve().parent / "configdoc.md"
+        if configuration_help.is_file():
+            cfgdoc = markdown2.markdown_path(
+                str(configuration_help),
+                extras=["tables"]
+            )
+            polyglot.setCustomParamsDoc(cfgdoc)
+
 
         polyglot.subscribe(
             polyglot.ADDNODEDONE,
